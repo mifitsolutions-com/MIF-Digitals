@@ -25,7 +25,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-2 text-xs font-medium text-ink/70 backdrop-blur"
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 dark:bg-white/5 px-4 py-2 text-xs font-medium text-ink/70 backdrop-blur"
           >
             <Rocket size={14} className="text-accent" />
             Trusted Website Development Company
@@ -97,7 +97,7 @@ export function Hero() {
           <motion.div
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -left-8 top-20 glass rounded-2xl p-4 shadow-card"
+            className="absolute -left-8 top-20 glass dark:glass-dark rounded-2xl p-4 shadow-card"
           >
             <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent">
@@ -113,7 +113,7 @@ export function Hero() {
           <motion.div
             animate={{ y: [0, 14, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            className="absolute -right-4 top-44 glass rounded-2xl p-4 shadow-card"
+            className="absolute -right-4 top-44 glass dark:glass-dark rounded-2xl p-4 shadow-card"
           >
             <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-highlight/15 text-accent">
@@ -129,7 +129,7 @@ export function Hero() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-            className="absolute bottom-8 -left-4 glass rounded-2xl px-4 py-3 shadow-card"
+            className="absolute bottom-8 -left-4 glass dark:glass-dark rounded-2xl px-4 py-3 shadow-card"
           >
             <div className="flex items-center gap-2">
               <Sparkles size={16} className="text-accent" />

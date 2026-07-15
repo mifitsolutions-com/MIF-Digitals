@@ -45,11 +45,11 @@ export function CTA() {
           />
 
           <div className="relative">
-            <h2 className="mx-auto max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h2 className="mx-auto max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-bg sm:text-4xl lg:text-5xl">
               Ready to Chat With Us{' '}
               <span className="gradient-text">Directly?</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-white/60">
+            <p className="mx-auto mt-5 max-w-xl text-lg text-bg/60">
               Message us on WhatsApp to discuss your project, ask questions, and chat directly with our team.
             </p>
             
@@ -69,7 +69,7 @@ export function CTA() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-1/2 bottom-full mb-4 w-56 -translate-x-1/2 overflow-hidden rounded-2xl bg-white p-2 shadow-2xl"
+                    className="absolute left-1/2 bottom-full mb-4 w-56 -translate-x-1/2 overflow-hidden rounded-2xl bg-bg p-2 shadow-2xl"
                   >
                     {[
                       { n: '+91 ••••••9609', l: '918080669609' },

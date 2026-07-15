@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Moon, Sun } from 'lucide-react';
 import logo from '../assets/logo.png';
+import logodark from '../assets/logodark.png';
 
 const links = [
   { label: 'Services', href: '#services' },
@@ -36,11 +37,15 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-6 py-4 md:px-10">
         <nav
           className={`flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500 ${
-            scrolled ? 'glass shadow-card' : 'border border-transparent'
+            scrolled ? 'glass dark:glass-dark shadow-card' : 'border border-transparent'
           }`}
         >
           <a href="#home" className="flex items-center gap-2.5">
-            <img src={logo} alt="MIF DIGITAL" className="h-8 md:h-10 w-auto object-contain" />
+            <img 
+              src={dark ? logodark : logo} 
+              alt="MIF DIGITAL" 
+              className={`w-auto object-contain transition-all duration-300 ${dark ? 'h-10 md:h-12 scale-125 ml-2' : 'h-8 md:h-10'}`} 
+            />
           </a>
 
           <div className="hidden items-center gap-8 md:flex">
@@ -48,7 +53,7 @@ export function Navbar() {
               <a
                 key={l.href}
                 href={l.href}
-                className="text-sm font-medium text-ink/70 transition-colors hover:text-accent"
+                className="text-sm font-medium text-ink/70 dark:text-white/70 transition-colors hover:text-accent dark:hover:text-white"
               >
                 {l.label}
               </a>
@@ -59,7 +64,7 @@ export function Navbar() {
             <button
               onClick={() => setDark((d) => !d)}
               aria-label="Toggle theme"
-              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 text-ink/70 transition-colors hover:text-accent"
+              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 dark:border-white/10 text-ink/70 dark:text-white/70 transition-colors hover:text-accent dark:hover:text-white"
             >
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -68,7 +73,7 @@ export function Navbar() {
             </a>
             <button
               onClick={() => setOpen((o) => !o)}
-              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 md:hidden"
+              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 dark:border-white/10 dark:text-white md:hidden"
               aria-label="Menu"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
@@ -82,20 +87,28 @@ export function Navbar() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-2 overflow-hidden rounded-2xl glass p-4 md:hidden"
+              className="mt-2 overflow-hidden rounded-2xl glass dark:glass-dark p-4 md:hidden"
             >
               <div className="flex flex-col gap-1">
                 {links.map((l) => (
                   <a
                     key={l.href}
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      setTimeout(() => setOpen(false), 300);
+                    }}
                     className="rounded-xl px-4 py-3 text-sm font-medium text-ink/70 hover:bg-accent/5 hover:text-accent"
                   >
                     {l.label}
                   </a>
                 ))}
-                <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
+                <a 
+                  href="#contact" 
+                  onClick={() => {
+                    setTimeout(() => setOpen(false), 300);
+                  }} 
+                  className="btn-primary mt-2 w-full"
+                >
                   Start Project
                 </a>
               </div>

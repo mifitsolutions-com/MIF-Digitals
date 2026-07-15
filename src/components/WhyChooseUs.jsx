@@ -33,7 +33,7 @@ export function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, ease, delay: (i % 4) * 0.08 }}
-              className="group flex flex-col items-start rounded-2xl border border-ink/5 bg-white/60 p-6 backdrop-blur transition-all duration-400 hover:border-accent/30 hover:bg-white"
+              className="group flex flex-col items-start rounded-2xl border border-ink/5 bg-ink/5 p-6 backdrop-blur transition-all duration-400 hover:border-accent/30 hover:bg-ink/10"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-accent transition-all duration-400 group-hover:bg-accent group-hover:text-white">
                 <r.icon size={20} />

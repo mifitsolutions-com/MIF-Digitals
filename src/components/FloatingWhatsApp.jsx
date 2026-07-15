@@ -25,14 +25,14 @@ export function FloatingWhatsApp() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="mb-4 w-72 overflow-hidden rounded-2xl bg-white shadow-2xl border border-ink/5"
+            className="mb-4 w-72 overflow-hidden rounded-2xl bg-bg shadow-2xl border border-ink/5"
           >
             <div className="bg-[#25D366] p-5 text-white">
               <h3 className="font-display text-lg font-bold">Chat with us</h3>
               <p className="text-xs text-white/80 mt-1">We typically reply in a few minutes.</p>
             </div>
             
-            <div className="flex flex-col p-2 space-y-1 bg-white">
+            <div className="flex flex-col p-2 space-y-1 bg-bg">
               
               <a 
                 href="https://chat.whatsapp.com/FMRCmU5Z3cIKeSAe2Bu58J"
@@ -56,9 +56,9 @@ export function FloatingWhatsApp() {
               </div>
 
               {[
-                { n: '+91 8080669609', l: '918080669609' },
-                { n: '+91 9359473030', l: '919359473030' },
-                { n: '+91 7774930920', l: '917774930920' },
+                { n: '+91 ••••••9609', l: '918080669609' },
+                { n: '+91 ••••••3030', l: '919359473030' },
+                { n: '+91 ••••••0920', l: '917774930920' },
               ].map((contact, i) => (
                 <a
                   key={i}

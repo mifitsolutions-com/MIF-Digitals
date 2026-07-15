@@ -43,7 +43,7 @@ const ease = [0.16, 1, 0.3, 1];
 
 export function Portfolio() {
   const [filter, setFilter] = useState('All');
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(projects[0].title);
 
   const filtered = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 
@@ -61,11 +61,18 @@ export function Portfolio() {
           {categories.map((c) => (
             <button
               key={c}
-              onClick={() => setFilter(c)}
+              onClick={() => {
+                setFilter(c);
+                // Ensure an open tab exists in the new filter, or open the first one
+                const newFiltered = c === 'All' ? projects : projects.filter((p) => p.category === c);
+                if (!newFiltered.find(p => p.title === selected)) {
+                  setSelected(newFiltered[0].title);
+                }
+              }}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${
                 filter === c
                   ? 'bg-ink text-white shadow-card'
-                  : 'border border-ink/10 bg-white/60 text-ink/60 hover:border-accent hover:text-accent'
+                  : 'border border-ink/10 bg-white/60 dark:bg-ink/5 text-ink/60 hover:border-accent hover:text-accent'
               }`}
             >
               {c}
@@ -74,86 +81,67 @@ export function Portfolio() {
         </div>
 
         {/* grid */}
-        <div className="mt-10 grid gap-7 md:grid-cols-2">
+        <div className="mt-10 grid gap-7 md:grid-cols-2 items-start">
           <AnimatePresence mode="popLayout">
-            {filtered.map((p, i) => (
-              <motion.div
-                key={p.title}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.5, ease, delay: i * 0.05 }}
-                onClick={() => setSelected(p)}
-                className="group relative cursor-pointer overflow-hidden rounded-3xl border border-ink/5 bg-white/70 backdrop-blur"
-              >
-                <div className="relative h-64 overflow-hidden md:h-72">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
-                  <span className={`absolute right-4 top-4 rounded-full bg-gradient-to-r ${p.accent} px-3 py-1 text-xs font-semibold text-white shadow-lg`}>
-                    {p.category}
-                  </span>
-                  <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
-                    <h3 className="font-display text-xl font-semibold text-white">{p.title}</h3>
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition-all duration-300 group-hover:bg-white group-hover:text-ink">
-                      <ArrowUpRight size={18} />
+            {filtered.map((p, i) => {
+              const isOpen = selected === p.title;
+              return (
+                <motion.div
+                  key={p.title}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.5, ease, delay: i * 0.05 }}
+                  onClick={() => setSelected(isOpen ? null : p.title)}
+                  className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-ink/5 transition-colors self-start ${
+                    isOpen ? 'bg-white dark:bg-white/10 shadow-glow' : 'bg-white/70 dark:bg-ink/5 hover:bg-white dark:hover:bg-white/10'
+                  }`}
+                >
+                  <div className="relative h-64 overflow-hidden md:h-72">
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <span className={`absolute right-4 top-4 rounded-full bg-gradient-to-r ${p.accent} px-3 py-1 text-xs font-semibold text-white shadow-lg`}>
+                      {p.category}
                     </span>
+                    <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
+                      <h3 className="font-display text-xl font-semibold text-white">{p.title}</h3>
+                      <span className={`grid h-10 w-10 place-items-center rounded-full backdrop-blur transition-all duration-300 ${
+                        isOpen ? 'bg-white text-black' : 'bg-white/20 text-white group-hover:bg-white group-hover:text-black'
+                      }`}>
+                        <ArrowUpRight size={18} className={`transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                  
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="border-t border-ink/5 bg-bg/50 dark:bg-transparent"
+                      >
+                        <div className="p-6 md:p-8 space-y-5">
+                          <CaseRow label="Challenge" text={p.challenge} />
+                          <CaseRow label="Solution" text={p.solution} />
+                          <CaseRow label="Result" text={p.result} highlight />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </div>
       </div>
-
-      {/* case study modal */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/40 p-6 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 30, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 30, scale: 0.96 }}
-              transition={{ duration: 0.4, ease }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-bg shadow-glow-lg"
-            >
-              <button
-                onClick={() => setSelected(null)}
-                className="absolute right-5 top-5 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/80 text-ink/60 backdrop-blur transition-colors hover:text-accent"
-              >
-                <X size={18} />
-              </button>
-              <div className="relative h-56 overflow-hidden">
-                <img src={selected.image} alt={selected.title} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg to-transparent" />
-              </div>
-              <div className="p-8">
-                <span className={`inline-block rounded-full bg-gradient-to-r ${selected.accent} px-3 py-1 text-xs font-semibold text-white`}>
-                  {selected.category}
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-semibold">{selected.title}</h3>
-                <div className="mt-6 space-y-5">
-                  <CaseRow label="Challenge" text={selected.challenge} />
-                  <CaseRow label="Solution" text={selected.solution} />
-                  <CaseRow label="Result" text={selected.result} highlight />
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

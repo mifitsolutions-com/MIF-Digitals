@@ -32,7 +32,7 @@ export function FAQ() {
               <div
                 key={i}
                 className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                  open === i ? 'border-accent/20 bg-white' : 'border-ink/8 bg-white/50'
+                  open === i ? 'border-accent/20 bg-white dark:bg-white/10' : 'border-ink/8 bg-ink/5'
                 }`}
               >
                 <button

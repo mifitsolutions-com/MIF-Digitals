@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --color-bg: 248 250 252;
+    --color-ink: 15 23 42;
+  }
+  .dark {
+    --color-bg: 15 23 42;
+    --color-ink: 248 250 252;
+  }
   html {
     scroll-behavior: smooth;
   }
@@ -15,12 +23,6 @@
   }
   ::selection {
     @apply bg-accent/20 text-ink;
-  }
-  .dark body {
-    @apply bg-ink text-slate-200;
-  }
-  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5 {
-    @apply text-white;
   }
 }
 
@@ -44,7 +46,7 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:bg-accent hover:shadow-glow;
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-bg transition-all duration-300 hover:bg-accent hover:text-white hover:shadow-glow;
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 px-7 py-3.5 text-sm font-medium text-ink backdrop-blur transition-all duration-300 hover:border-accent hover:text-accent;

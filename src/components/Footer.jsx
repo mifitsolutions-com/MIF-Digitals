@@ -1,6 +1,8 @@
 import { Instagram, Linkedin, ArrowUpRight, Phone } from 'lucide-react';
 import logo from '../assets/logo.png';
 
+import logodark from '../assets/logodark.png';
+
 export function Footer() {
   return (
     <footer className="bg-bg text-ink pt-24 pb-12 px-6 md:px-10 lg:px-20 border-t border-ink/5">
@@ -9,7 +11,8 @@ export function Footer() {
           
           {/* Left Side */}
           <div className="flex flex-col items-start gap-14">
-            <img src={logo} alt="MIF DIGITAL" className="h-12 sm:h-16 w-auto object-contain" />
+            <img src={logo} alt="MIF DIGITAL" className="h-12 sm:h-16 w-auto object-contain dark:hidden" />
+            <img src={logodark} alt="MIF DIGITAL" className="hidden h-14 sm:h-[4.5rem] w-auto object-contain scale-125 ml-4 dark:block" />
             
             <p className="relative bottom-[37px] left-[12px] font-display text-xl sm:text-2xl font-bold tracking-tight max-w-md text-ink/90 leading-relaxed">
               Designed to impress . Built to perform

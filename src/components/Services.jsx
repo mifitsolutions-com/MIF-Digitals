@@ -43,7 +43,7 @@ function ServiceCard({ icon: Icon, title, desc, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.6, ease, delay: (index % 4) * 0.08 }}
-      className="group relative overflow-hidden rounded-2xl border border-ink/5 bg-white/70 p-7 backdrop-blur transition-all duration-500 hover:-translate-y-1.5 hover:shadow-glow"
+      className="group relative overflow-hidden rounded-2xl border border-ink/5 bg-ink/5 p-7 backdrop-blur transition-all duration-500 hover:-translate-y-1.5 hover:shadow-glow hover:bg-ink/10"
     >
       {/* animated border glow */}
       <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"

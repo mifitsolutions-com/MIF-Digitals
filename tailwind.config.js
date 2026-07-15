@@ -4,6 +4,7 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
@@ -11,8 +12,8 @@ export default {
         body: ['Georgia', 'serif'],
       },
       colors: {
-        bg: '#f8fafc',
-        ink: '#0f172a',
+        bg: 'rgb(var(--color-bg) / <alpha-value>)',
+        ink: 'rgb(var(--color-ink) / <alpha-value>)',
         accent: '#2563eb',
       },
       boxShadow: {

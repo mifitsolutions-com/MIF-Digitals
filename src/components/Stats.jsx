@@ -12,7 +12,7 @@ export function Stats() {
   return (
     <section className="relative px-6 py-16 md:px-10 lg:px-20">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-2 gap-6 rounded-3xl glass p-10 shadow-card md:grid-cols-4 md:p-14">
+        <div className="grid grid-cols-2 gap-6 rounded-3xl glass dark:glass-dark p-10 shadow-card md:grid-cols-4 md:p-14">
           {stats.map((s, i) => (
             <Counter key={s.label} {...s} delay={i * 0.1} />
           ))}
